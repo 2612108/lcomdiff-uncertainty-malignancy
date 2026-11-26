@@ -1,0 +1,4 @@
+,pred_benign,pred_indet,pred_malig
+true_benign,96,88,7
+true_indet,19,200,37
+true_malig,2,23,80

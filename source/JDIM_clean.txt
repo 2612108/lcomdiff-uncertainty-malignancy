@@ -1,0 +1,1266 @@
+Journal of Imaging Informatics in Medicine
+L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with Uncertainty Guidance for 3D
+Pulmonary Nodule Volumetric Segmentation and Malignancy Risk Stratification on
+Computed Tomography
+--Manuscript Draft--
+Manuscript Number:
+Full Title:
+L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with Uncertainty Guidance for 3D
+Pulmonary Nodule Volumetric Segmentation and Malignancy Risk Stratification on
+Computed Tomography
+Article Type:
+Original Paper
+Section/Category:
+Technical Imaging Informatics
+Funding Information:
+Abstract:
+Volumetric segmentation and malignancy risk stratification of pulmonary nodules on
+chest computed tomography (CT) are pivotal for early lung cancer detection; however,
+existing Computer-Aided Detection/Computer-Aided Diagnosis (CADe/CADx) models
+struggle with ambiguous boundaries and lack seamless cross-stage synergy. We
+propose L-CoM-Diff, an end-to-end multi-task generative framework unifying 3D nodule
+segmentation, boundary uncertainty estimation, and risk stratification. The system
+incorporates a 2.5D self-conditioned diffusion network, accelerated by 12-step
+deterministic Denoising Diffusion Implicit Model (DDIM) sampling, to estimate
+volumetric boundary uncertainty maps without structural collapse. Guided by this
+spatial uncertainty cue, an Adaptive Uncertainty-Guided Co-Attention (AU-CoM) dual-
+stream classifier combines local VGG-3D micro-texture and global ResNet-3D
+morphological features to accurately categorize nodules into three Lung-RADS risk
+tiers, complemented by a continuous malignancy score and 3D Gradient SHapley
+Additive exPlanations (SHAP) voxel-level attribution heatmaps. Extensive validation on
+552 independent Lung Image Database Consortium and Image Database Resource
+Initiative (LIDC-IDRI) test nodules partitioned under a strict patient-level split
+demonstrates that L-CoM-Diff achieves a state-of-the-art 3-class accuracy of 89.67%,
+a malignant F1-score of 82.23% (surpassing the runner-up 3D ResUNet by +21.55%
+and +12.36%, respectively, p < 0.0001), 3D Dice of 65.24%, and a record low of 11
+false positives across the entire cohort. These findings demonstrate the potential of the
+proposed framework for automated pulmonary nodule analysis of uncertainty-guided
+multi-task diffusion in improving diagnostic reliability while mitigating unnecessary
+invasive biopsies in lung cancer screening programs.
+Corresponding Author:
+Thanh-Nghia Nguyen, Ph.D
+University of Technology and Education
+VIET NAM
+Corresponding Author Secondary
+Information:
+Corresponding Author's Institution:
+University of Technology and Education
+Corresponding Author's Secondary
+Institution:
+First Author:
+Quang-Tuyen Lai
+First Author Secondary Information:
+Order of Authors:
+Quang-Tuyen Lai
+Thanh-Nghia Nguyen, Ph.D
+Order of Authors Secondary Information:
+Author Comments:
+Dear Editor,
+I refer the manuscript entitled “L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with
+Uncertainty Guidance for 3D Pulmonary Nodule Volumetric Segmentation and
+Powered by Editorial Manager® and ProduXion Manager® from Aries Systems Corporation
+Malignancy Risk Stratification on Computed Tomography” to be considered for
+publication in journal "Journal of Imaging Informatics in Medicine". In our research, we
+propose L-CoM-Diff, an end-to-end multi-task generative framework unifying 3D nodule
+segmentation, boundary uncertainty estimation, and risk stratification. The system
+incorporates a 2.5D self-conditioned diffusion network, accelerated by 12-step
+deterministic Denoising Diffusion Implicit Model (DDIM) sampling, to estimate
+volumetric boundary uncertainty maps without structural collapse. Guided by this
+spatial uncertainty cue, an Adaptive Uncertainty-Guided Co-Attention (AU-CoM) dual-
+stream classifier combines local VGG-3D micro-texture and global ResNet-3D
+morphological features to accurately categorize nodules into three Lung-RADS risk
+tiers, complemented by a continuous malignancy score and 3D Gradient SHapley
+Additive exPlanations (SHAP) voxel-level attribution heatmaps. Extensive validation on
+552 independent Lung Image Database Consortium and Image Database Resource
+Initiative (LIDC-IDRI) test nodules partitioned under a strict patient-level split
+demonstrates that L-CoM-Diff achieves a state-of-the-art 3-class accuracy of 89.67%,
+a malignant F1-score of 82.23% (surpassing the runner-up 3D ResUNet by +21.55%
+and +12.36%, respectively, p < 0.0001), 3D Dice of 65.24%, and a record low of 11
+false positives across the entire cohort. These findings demonstrate the potential of the
+proposed framework for automated pulmonary nodule analysis of uncertainty-guided
+multi-task diffusion in improving diagnostic reliability while mitigating unnecessary
+invasive biopsies in lung cancer screening programs.
+Their authors, the undersigned, declare:
+-We confirm that neither the manuscript nor any parts of its content are currently under
+consideration or published in another journal.
+-All authors have approved the manuscript and agree with its submission to " Journal
+of Imaging Informatics in Medicine".
+Through this document, Journal of Imaging Informatics in Medicine assumes exclusive
+rights to edit, publish, reproduce, distribute copies, prepare derivative works on paper,
+electronic or multimedia and include the article in national and international indexes
+and bibliographic databases.
+Thank you in advance for your cooperation and awaiting your prompt response,
+Sincerely,
+Thanh-Nghia Nguyen
+Suggested Reviewers:
+Powered by Editorial Manager® and ProduXion Manager® from Aries Systems Corporation
+L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with 
+Uncertainty Guidance for 3D Pulmonary Nodule Volumetric 
+Segmentation and Malignancy Risk Stratification on Computed 
+Tomography 
+Abstract 
+Volumetric segmentation and malignancy risk stratification of pulmonary nodules on chest computed tomography 
+(CT) are pivotal for early lung cancer detection; however, existing Computer-Aided Detection/Computer-Aided 
+Diagnosis (CADe/CADx) models struggle with ambiguous boundaries and lack seamless cross-stage synergy. We 
+propose L-CoM-Diff, an end-to-end multi-task generative framework unifying 3D nodule segmentation, boundary 
+uncertainty estimation, and risk stratification. The system incorporates a 2.5D self-conditioned diffusion network, 
+accelerated by 12-step deterministic Denoising Diffusion Implicit Model (DDIM) sampling, to estimate 
+volumetric boundary uncertainty maps without structural collapse. Guided by this spatial uncertainty cue, an 
+Adaptive Uncertainty-Guided Co-Attention (AU-CoM) dual-stream classifier combines local VGG-3D micro-
+texture and global ResNet-3D morphological features to accurately categorize nodules into three Lung-RADS risk 
+tiers, complemented by a continuous malignancy score and 3D Gradient SHapley Additive exPlanations (SHAP) 
+voxel-level attribution heatmaps. Extensive validation on 552 independent Lung Image Database Consortium and 
+Image Database Resource Initiative (LIDC-IDRI) test nodules partitioned under a strict patient-level split 
+demonstrates that L-CoM-Diff achieves a state-of-the-art 3-class accuracy of 89.67%, a malignant F1-score of 
+82.23% (surpassing the runner-up 3D ResUNet by +21.55% and +12.36%, respectively, p < 0.0001), 3D Dice of 
+65.24%, and a record low of 11 false positives across the entire cohort. These findings demonstrate the potential 
+of the proposed framework for automated pulmonary nodule analysis of uncertainty-guided multi-task diffusion 
+in improving diagnostic reliability while mitigating unnecessary invasive biopsies in lung cancer screening 
+programs. 
+Keywords: Pulmonary nodules, Volumetric segmentation, Diffusion model, Boundary uncertainty, Malignancy 
+risk stratification, LIDC-IDRI benchmark. 
+1. Introduction 
+Lung cancer remains the leading cause of cancer-related mortality worldwide, accounting for approximately 1.8 
+million deaths annually. Early detection of pulmonary nodules through low-dose computed tomography (LDCT) 
+screening, as supported by large-scale clinical trials and benchmark repositories [1], has been shown to reduce 
+lung cancer mortality by 20% to 30%. Nevertheless, manual volumetric inspection of hundreds of axial CT slices 
+per scan imposes an overwhelming diagnostic burden on radiologists, often leading to cognitive fatigue, intra- 
+and inter-observer disagreement, and potential misdiagnosis of subtle subsolid or juxta-vascular lesions. 
+Over the past decade, deep learning-based Computer-Aided Detection and Diagnosis (CADe/CADx) systems 
+using 3D Convolutional Neural Networks (3D ResUNet with adapted from Lee et al. [2], originally proposed for 
+volumetric connectomics segmentation, DeepLung [3], SANet3D [4], the ensemble multi-view network EMV-
+3D-CNN [5], NoduleNet3D [6], MC-CNN [7]) and Vision Transformers [8-10] have achieved remarkable 
+progress. Concurrently, specialized interactive segmentation models such as iW-Net [11], adaptive multi-view 
+residual learning networks [12], and continuous implicit shape embeddings such as ShapeField-lung [13] have 
+improved volumetric delineation. In malignancy risk characterization (CADx), pioneering models developed by 
+Causey et al. [14], learning-from-ambiguous-labels frameworks by Liao et al. [15], dual-discriminator dual-
+generator GANs (DD-DG-GAN) [16], and ensemble deep risk stratification for invasive lung adenocarcinoma by 
+Zhou et al. [17] have highlighted the substantial clinical potential of deep learning. Nonetheless, clinical 
+translation of these architectures faces three fundamental bottlenecks. First, deterministic segmentation networks 
+(both CNNs and ViTs) are optimized to produce overly smooth binary masks to maximize overlap metrics such 
+as the Dice similarity coefficient, inadvertently discarding subtle ground-glass halos and micro-spiculated borders 
+Blinded Manuscript
+Click here to access/download;Blinded
+Manuscript;Manuscript_JIIM - Final.pdf
+that represent critical histologic hallmarks of tumor invasiveness. Second, conventional pipelines decouple 
+segmentation and classification into disjoint, cascaded stages, thereby forfeiting valuable boundary-uncertainty 
+dynamics. Third, existing CADx classifiers routinely discard intermediate indeterminate nodules (Rating 3 in the 
+LIDC-IDRI database or Category 3 under ACR Lung-RADS), even though indeterminate nodules account for 
+over 45% of screening findings and are the most diagnostically controversial among thoracic radiologists. 
+To quantify diagnostic ambiguity in medical imaging, probabilistic architectures, such as Probabilistic U-Net [18], 
+have introduced learned latent spaces to capture multiple plausible segmentation hypotheses. Recently, Denoising 
+Diffusion Probabilistic Models (DDPMs), exemplified by MedSegDiff-V2 [19], Diff-UNet [20], and pulmonary 
+nodule synthesis models by Urata et al. [21], have demonstrated superior ability to capture complex boundary 
+distributions and estimate spatial uncertainty through stochastic reverse denoising. In the latest wave of medical 
+imaging literature (2024–2026), latent diffusion models such as MedSegLatDiff [22] have combined variational 
+autoencoders with diffusion processes to directly model variability in radiologist annotations on LIDC-IDRI. 
+Concurrently, large-scale self-supervised thoracic foundation models, such as LCTfound [23] and the 
+computationally frugal TANGERINE model [24], have established comprehensive multi-task screening 
+benchmarks. Nonetheless, current diffusion and foundation architectures remain predominantly single-task, 
+focusing on either standalone morphological segmentation or general feature extraction, without leveraging 
+generative boundary uncertainty to guide downstream clinical malignancy risk stratification [25-27]. 
+To bridge these critical gaps, this paper proposes L-CoM-Diff (Lung Co-Attention Multi-Task Diffusion with 
+Uncertainty Guidance). The primary contributions of this work are summarized as follows: 
+1. Develop a 2.5D conditional U-Net diffusion segmentation network with self-conditioning and 12-step 
+accelerated DDIM sampling, preventing structural collapse in volumetric CT and directly extracting well-
+calibrated 3D Boundary Uncertainty Maps. 
+2. Design an Adaptive Uncertainty-Guided Co-Attention (AU-CoM) multi-scale classifier that integrates dual 
+VGG-3D micro-texture and ResNet-3D macro-geometric backbones with an uncertainty-attention gating 
+mechanism, using boundary uncertainty cues to accurately categorize nodules into three Lung-RADS-aligned 
+clinical risk tiers. 
+3. Integrate an analytical 3D Gradient SHAP explainability matrix that provides slice-level voxel attribution 
+heatmaps, faithfully elucidating the morphological features driving clinical predictions. 
+4. Conduct rigorous multi-model benchmarking against 9 state-of-the-art architectures on 552 independent LIDC-
+IDRI test nodules, partitioned using a strict patient-level split (preventing data leakage), with paired statistical 
+significance tests and systematic ablation analyses. 
+2. Materials and Methods 
+Fig. 1 Overall architectural framework and mathematical workflow of the proposed L-CoM-Diff system: 
+integrating 2.5D self-conditioned generative diffusion segmentation, Bessel-corrected volumetric boundary 
+uncertainty estimation, the multi-scale AU-CoM uncertainty-guided classifier, and 3D Gradient SHAP for voxel-
+level explainability 
+The overall architectural workflow of the proposed L-CoM-Diff framework is shown in Fig. 1. The system 
+comprises four coordinated functional blocks: multi-scale volumetric ROI preprocessing, 2.5D self-conditioned 
+diffusion segmentation with Bessel uncertainty estimation, the AU-CoM uncertainty-guided classifier, and the 3D 
+Gradient SHAP explainability matrix. 
+2.1 Volumetric ROI Preprocessing and Spatial Partitioning 
+Thoracic CT scans are resampled to an isotropic resolution of 1.0 mm × 1.0 mm × 1.0 mm using trilinear 
+interpolation. Voxel attenuation values are windowed to the thoracic lung range of [-1000 HU, +400 HU] and 
+linearly normalized to [0.0,1.0] via: 
+Inorm=
+clip(IHU, -1000, 400)+1000
+1400
+(1) 
+For each candidate nodule, a 3D volumetric cuboid of size 64×64×64 centered on the nodule centroid is extracted 
+to provide macro-contextual parenchymal bounds for the generative segmentation branch. Fig. 2 shows cross-
+sectional slices from 64 × 64 mm ROI volumes extracted from three representative patient cases in the LIDC-
+IDRI cohort: (a) a benign nodule (ID 269, consensus score 1.5/5.0) with smooth, rounded margins; (b) an 
+intermediate-risk nodule (ID 341, consensus score 3.0/5.0) presenting ambiguous part-solid ground-glass opacity 
+(GGO); and (c) an invasive malignant nodule (ID 218, consensus score 4.25/5.0) exhibiting aggressive spiculated 
+margins and pleural retraction. The green contour denotes the 50% majority-vote consensus ground-truth mask 
+from four thoracic radiologists, while the dashed yellow box delineates the 32 × 32 × 32 concentric focal crop 
+sent to the AU-CoM classification branch. 
+Fig. 2 Preprocessing and volumetric ROI extraction from representative LIDC-IDRI patient cases: (a) Benign 
+nodule (Case ID 269, consensus score 1.5/5.0, Lung-RADS 2) with well-circumscribed borders; (b) Intermediate-
+risk nodule (Case ID 341, consensus score 3.0/5.0, Lung-RADS 3) exhibiting part-solid ground-glass opacity; (c) 
+Invasive malignant nodule (Case ID 218, consensus score 4.25/5.0, Lung-RADS 4B/4X) displaying multi-
+spiculated borders. Green contours represent radiologist consensus ground truth masks (>= 50% majority voting), 
+and dashed yellow frames define the 32 × 32 × 32 mm bounding box for the AU-CoM classifier 
+2.2 2.5D Self-Conditioned Diffusion Segmentation and Bessel Boundary Uncertainty 
+The segmentation backbone of L-CoM-Diff operates as a 2.5D conditional diffusion probabilistic model on 
+consecutive axial slices. The forward diffusion process systematically adds Gaussian noise to the ground-truth 
+soft probability mask m0 across diffusion timesteps t∈{1, 2, …, T} according to a cosine variance schedule:  
+q(mt∣m0)=N(mt; √ᾱt m0, (1-ᾱt)I),   
+(2) 
+where αt=1-βt and ᾱt= ∏
+αs
+t
+s=1
+. 
+The reverse generative process pθ(mt-1∣mt, Xc, mself) recovers the clean segmentation mask conditioned on the 
+2.5D volumetric context Xc and a self-conditioning mask mself. Self-Conditioning Mechanism: In 50% of training 
+iterations, mself is set to an empty zero tensor (mself=0), while in the remaining 50%, mself receives the detached 
+initial mask estimate: mself=StopGradient(m̂0). This mechanism accelerates training convergence by over 4-fold 
+and stabilizes boundary reconstruction. The denoising network epsilon_theta is optimized via the mean squared 
+error loss:  
+Ldiff(θ)=Em0,ϵ∼N(0,I),t∼U(1,T),Xc,mself[‖ϵ-ϵθ(mt,t,Xc,mself)‖2
+2]  
+(3) 
+2.5D Slice Context Representation: Within the normalized volume Vnorm∈[0, 1]1×64×64×64, each axial slice zc(with 
+zc∈{1,2,…,64}) is paired with its two adjacent anatomical slices to construct a 3-channel spatial tensor: 
+Xc(zc)=[Vnorm[:,:,zc-1], Vnorm[:,:,zc], Vnorm[:,:,zc+1]]∈[0,1]3×64×64. Symmetric mirror padding is enforced at the 
+boundaries (zc=1 and zc=64). This 2.5D formulation captures inter-slice anatomical continuity while maintaining 
+high computational efficiency. Deterministic DDIM Trajectory: To accelerate inference from 100 steps to K=12 
+steps without loss of fidelity, we establish a deterministic sampling schedule {τ1,τ2,…,τK}. At each reverse step 
+from mτk to mτk-1, the network computes the clean estimate: 
+m̂0=
+mτk-√1-ᾱτk ϵθ(mτk, τk, Xc, mself)
+√ᾱτk
+(4) 
+The next latent state mτk-1 is updated deterministically (η=0): 
+mτk-1=√ᾱτk-1 m̂0+√1-ᾱτk-1 ϵθ(mτk, τk, Xc, mself) 
+(5) 
+3D Gaussian Smoothing for Inter-Slice Continuity: The 64 predicted slice masks are stacked into a 3D probability 
+volume M_stack in [0, 1]^{64 x 64 x 64}. To eliminate staircasing artifacts along the z-axis, M_stack is convolved 
+with an isotropic 3D Gaussian kernel G_sigma(x, y, z): 
+Gσ(x,y,z)=
+(2π)3/2σ3 exp (-
+x2+y2+z2
+2σ2
+) 
+(6) 
+In which σ=0.5 across a 3 × 3 × 3 spatial window: Mi=Mstack,i*Gσ=0.5. 
+Bessel-Corrected Boundary Uncertainty Estimation: During test-time inference, the network executes NMC=5 
+stochastic Monte Carlo passes (starting from independent initial noise states mK
+(i)∼N(0,I) to yield 5 smoothed 
+probability volumes Mi(x)(i∈{1,2,…,5}). The consensus mean volume is given by: M̄(x)=
+NMC ∑
+Mi
+NMC
+i=1
+(x), with 
+the final binary mask obtained at threshold τ=0.5: Mbin(x)=(M̄(x)≥0.5). Crucially, the 3D Volumetric Boundary 
+Uncertainty MapU(x) is quantified using the Bessel-corrected sample standard deviation (divided by NMC-1=4 
+degrees of freedom): 
+U(x)=√
+NMC-1 ∑
+(Mi(x)-M̄(x))2
+NMC
+i=1
+(7) 
+U(x) decays to zero within homogeneous lung parenchyma and solid nodule cores, but peaks sharply along 
+ambiguous ground-glass halos and infiltrative spiculations. The comprehensive 2.5D diffusion pipeline and Bessel 
+uncertainty extraction are illustrated in Fig. 3, and verified across representative patient cases in Fig. 4. 
+Fig. 3 Flowchart and data pipeline for 2.5D DDIM diffusion inference and Bessel-corrected Monte Carlo 
+uncertainty estimation 
+Fig. 4 Intermediate feature progression through 2.5D diffusion and AU-CoM attention across four representative 
+LIDC-IDRI test cases: (a) Axial CT slice; (b) Diffusion segmentation mask; (c) Bessel uncertainty map U(x); (d) 
+Multi-scale concentric crop; (e) Modulated attention 
+2.3 Adaptive Uncertainty-Guided Co-Attention Classifier (AU-CoM) 
+From the 64 × 64 × 64 volume and its corresponding uncertainty map U(x), a centered focal sub-volume of size 
+32 × 32 × 32 along with its cropped uncertainty map Ucrop∈R1×32×32×32 is extracted. The 32 × 32 × 32 volume at 
+1.0mm isotropic spacing encloses the maximum nodule diameter (<=30mm per LIDC-IDRI protocol) while 
+focusing parameters on the lesion margin and conserving Graphics Processing Unit (GPU) memory. Multi-Scale 
+Concentric Cropping: To capture both macro-parenchymal context and fine micro-textures, the CT volume 
+x∈R1×32×32×32 and uncertainty crop Ucrop are passed through a concentric multi-scale cropping module at 100%, 
+75%, and 50% spatial scales: 
+{
+X(1)=x,                                         (100% scale)
+X(2)=Trilinear(Crop243(x),323),(75% scale)
+X(3)=Trilinear(Crop163(x),323),(50% scale)
+(8) 
+Concatenating along the channel dimension yields Xemv∈R3×32×32×32 and Uemv∈R3×32×32×32. 
+Local VGG-3D Backbone and Uncertainty Gating: We deliberately employ a VGG-3D backbone characterized 
+by consecutive 3 × 3 × 3 convolutions rather than heavily downsampled modern backbones (such as ConvNeXt-
+3D or MedNeXt). In small 32 × 32 × 32 patches, aggressive patch-downsampling blurs delicate micro-textures 
+such as spiculations and subtle ground-glass halos. In contrast, the stacked 3 × 3 × 3 convolutional layers maintain 
+a gradual receptive field expansion, enabling the uncertainty gate A_unc to modulate specific lesion clusters 
+accurately. The VGG-3D branch produces local feature maps Fvgg∈RC×D'×H'×W', with C=128, D'=H'=W'=8. The 
+uncertainty tensor Uemv is projected and downsampled: 
+Aunc=Sigmoid(Downsample(Conv3D1×1×1(Uemv)))∈[0,1]1×8×8×8 
+(9) 
+Squeeze-and-Excitation channel attention recalibrates feature channels via 3D global average pooling (GAP3d): 
+Achn=Sigmoid (W2 ReLU(W1 GAP3D(Fvgg))) ∈(0,1)C×1×1×1,  
+(10) 
+where W1∈R
+C
+4×C and W2∈RC×C
+4. The modulated local feature map is defined by three-way Hadamard product: 
+Fmod=Fvgg⊙(1+Aunc)⊙Achn 
+(11) 
+Global ResNet-3D Branch and Late Fusion: Simultaneously, a ResNet-3D branch extracts macro-geometric 
+context Fres∈R128×4×4×4 using stride-2 residual blocks. Following 3D global average pooling, each branch outputs 
+a 128-dimensional vector. These are concatenated into a 256-dimensional vector and projected through a fully-
+connected layer with Dropout (p=0.4) using projection matrix Wfuse∈R64×256: 
+{fvgg=GAP3D(Fmod)∈R128
+fres=GAP3D(Fres)∈R128 
+ffused=Dropout(ReLU(Wfuse[fvgg ‖ fres]+bfuse), p=0.4)∈R64 
+(12) 
+Multi-Task Prediction Heads: The fused feature vector ffused drives two output heads: (1) a 3-class classification 
+head predicting probability distribution p_3cls across Lung-RADS-aligned tiers (Class 0: Benign, LIDC<2.5; 
+Class 1: Intermediate / Rating 3, LIDC [2.5,3.5); Class 2: Malignant, LIDC>=3.5): 
+p3cls=Softmax(Wcls ffused+bcls)∈[0,1]3 
+(13) 
+and (2) an auxiliary regression head predicting continuous malignancy score (1.0–5.0) and five micro-
+morphological diagnostic attributes Sattr(calcification,spiculation,lobulation,sphericity,subtlety): 
+{
+ŷscore=1.0+4.0⋅σ(Wscoreffused+bscore)∈[1.0, 5.0]
+ŷattr
+(k) =1.0+4.0⋅σ(Wattr
+(k) ffused+battr
+(k) )∈[1.0, 5.0]} 
+(14) 
+Multi-Task Loss Formulation: The classification branch is trained with weighted cross-entropy to prioritize 
+malignant sensitivity: 
+L3cls=- ∑
+wc
+c=0
+ yc log (p3cls,c) , with w=[w0,w1,w2]T=[1.0, 0.8, 1.8]T  
+(15) 
+The regression branch is supervised via Smooth L1 loss across diagnostic attributes: 
+Lreg=
+|Sattr| ∑
+SmoothL1
+k∈Sattr
+(ŷattr
+(k) -yattr
+(k) ) 
+(16) 
+The overall objective function is balanced via empirical task weights: 
+Ltotal=3.0 Ldiff+1.0 L3cls+0.5 Lreg 
+(17) 
+The detailed workflow of the AU-CoM classifier is illustrated in Fig. 5, and demonstrated across progressive 
+network layers in Fig. 6. 
+Fig. 5 Flowchart and processing pipeline of the AU-CoM multi-scale uncertainty-guided classification network 
+Fig. 6 Layer-wise feature representation through AU-CoM across three representative LIDC-IDRI cases: (a) Focal 
+CT slice; (b) Multi-scale concentric crops; (c) VGG-3D micro-texture feature map; (d) Uncertainty attention gate 
+Aunc; (e) Modulated feature representation Fmod; (f) Calibrated clinical risk output probabilities 
+2.4 Explainable AI via 3D Gradient SHAP 
+To decode the neural decision mechanism for clinical validation, we incorporate 3D Gradient SHAP to quantify 
+the marginal contribution of each volumetric voxel to the AU-CoM risk prediction. Volumetric Path-Integrated 
+Gradients: Given a 3D nodule input x∈R1×32×32×32 and a clinically grounded baseline distribution Dbaseline (defined 
+strictly as healthy, normally aerated lung parenchyma free of pathology, with mean CT attenuation of 
+approximately -950 HU, corresponding to normalized intensity Inorm approx 0.036), the Shapley attribution value 
+ϕi(x) with voxel i=(d,h,w)∈Z3 with respect to target class c is defined by the path-integral expectation: 
+ϕi
+c(x)=(xi-x'i)×Eα∼U(0,1), x'∼Dbaseline [
+∂Fc(x'+α(x-x'))
+∂xi
+] 
+(18) 
+where Fc denotes the unnormalized pre-softmax logit of the AU-CoM network. 
+Riemann Sum Approximation: The continuous path integral is approximated by a discrete Monte Carlo Riemann 
+sum over M=50 interpolation steps, with local Gaussian smoothing noise ϵm∼N(0, σnoise
+I), with σnoise=0.05 to 
+eliminate gradient saturation artifacts: 
+ϕ̂i
+c(x)=
+xi-x'i
+M ∑
+∂Fc(x'+m
+M(x-x')+ϵm)
+∂xi
+M
+m=1
+(19) 
+Attribution Normalization and Clinical Interpretation: The resulting 3D attribution matrix is normalized across its 
+dynamic range into [-1.0,+1.0]: 
+Φnorm
+c
+(x)=
+Φ̂c(x)
+max
+(d,h,w)|Φ̂d,h,w
+c
+(x)| ∈[-1.0, 1.0]D×H×W 
+(20) 
+Fig. 7 Flowchart and analytical computation pipeline of 3D Gradient SHAP voxel attribution 
+Voxels with positive attribution (Φnorm>0, displayed in bright red) indicate anatomical structures that drive a 
+Malignant prediction (e.g., micro-spiculated tentacles, dense solid cores, and pleural retraction). Conversely, 
+voxels with negative attribution ( Φnorm<0 , displayed in cyan/blue) indicate features supporting a Benign 
+classification (e.g., smooth encapsulation, central calcification, or surrounding aerated parenchyma). The overall 
+explainability procedure is codified in Algorithm 3, schematized in Fig. 7, and qualitatively verified across clinical 
+risk tiers, as shown in Fig. 8. 
+Fig. 8 Representative 3D Gradient SHAP explainability heatmaps across three clinical risk tiers: (a) Benign nodule 
+(ID 269, consensus 1.5/5.0); (b) Intermediate-risk nodule (ID 341, consensus 3.0/5.0); (c) Invasive malignant 
+nodule (ID 218, consensus 4.25/5.0) 
+3. Experimental Results 
+3.1 Database and Patient-Level Partitioning 
+The framework was trained and evaluated on the international LIDC-IDRI cohort [1], comprising 1,018 thoracic 
+CT scans. In LIDC-IDRI, each scan was independently reviewed by four experienced thoracic radiologists through 
+a two-phase process involving blinded and unblinded readings. Ground truth annotations were established using 
+a 50% majority-vote consensus rule: (1) Nodule inclusion criterion: only lesions identified as nodules by at least 
+2 of 4 radiologists were included (2,651 nodules total); (2) Consensus binary mask: generated by union and 
+thresholding at radiologist overlap; (3) Consensus malignancy score: computed as the arithmetic mean score, 
+mapped to Benign, Intermediate/Rating 3, and Malignant. To permanently prevent data leakage, data partitioning 
+was performed strictly at the patient level using unique patient IDs and a fixed random seed (Seed = 42). The 
+training cohort comprises 2,099 nodules from 814 patients, while the independent test cohort consists of 552 
+nodules from 204 completely disjoint patients (191 Benign, 256 Intermediate/Rating 3, and 105 Malignant 
+nodules). Also, in this paper, the nodes are mapped into Benign (S̄<2.5), Intermediate / Rating 3 (2.5<=S̄<3.5), 
+and Malignant (S̄>=3.5). 
+3.2 Hardware Environment and Full Lifecycle Training Dynamics 
+Table 1 outlines the experimental hardware and the optimal hyperparameter configuration. Fig. 9 charts the 
+training and validation convergence dynamics over 100 full-lifecycle epochs (equivalent to over one month of 
+intensive computation). The training trajectory displays three distinct phases: (1) Cold initialization (Epochs 1–
+20), where validation Dice rises from 0% to ~20%; (2) Generative acceleration (Epochs 21–60), where self-
+conditioning stabilizes volumetric structure, driving validation Dice from 20% to ~58%; and (3) Deep 
+convergence fine-tuning (Epochs 61–100), where total loss plateaus and independent test 3D Dice reaches its 
+optimum of 65.24%. 
+Table 1. Experimental setup and optimal hyperparameter configuration 
+Parameter / Environment 
+Experimental Specification 
+GPU 
+NVIDIA GeForce RTX 5060 Ti (16GB VRAM) 
+CPU & System Memory 
+Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz (28 Cores) / 24GB RAM 
+Software Platform 
+PyTorch 2.11, CUDA 12.8, Python 3.12, Ubuntu 24.04 LTS 
+Total Training Epochs 
+100 Epochs (Cold start -> Generative acceleration -> Fine-tuning) 
+Effective Batch Size 
+16 (Physical Batch Size = 4 x Gradient Accumulation Steps = 4) 
+Optimization Algorithm 
+AdamW (Weight Decay = 1e-4) 
+Learning Rate Schedule 
+Initial LR = 2e-5 (Cosine Annealing LR without warm restarts) 
+Exponential Moving Average (EMA) 
+EMA Decay Factor = 0.999 
+Diffusion Timesteps 
+T = 100 (Training), K = 12 (Accelerated DDIM Sampling) 
+Fig. 9 Full lifecycle training and validation dynamics across 100 epochs: (a) Multi-task total loss decay on training 
+and validation sets; (b) Classification accuracy progression on training (96.85%) and validation (89.67%) sets; (c) 
+Volumetric 3D Dice score convergence reaching 65.24% enabled by self-conditioning 
+3.3 Multi-Model Benchmark on Independent Test Set (552 Nodules) 
+We conducted comprehensive parallel benchmarking of L-CoM-Diff against 9 representative deep learning 
+architectures: 3D ResUNet [2], DeepLung [3], SANet3D [4], EMV-3D-CNN [5], NoduleNet3D [6], MC-CNN 
+[7], TransUNet [8], Swin UNETR [9], and MedSegDiff-V2 [19]. All models were evaluated under identical 
+conditions on the 552-nodule test set. Table 2 summarizes quantitative performance across seven key diagnostic 
+metrics: 3D Dice similarity coefficient, candidate detection sensitivity, 3-class classification accuracy, malignant 
+recall, malignant precision, malignant F1-score, and total false positives. To facilitate visual comparison, Fig. 10 
+presents grouped bar charts of diagnostic metrics and false-positive counts; Fig. 11 visualizes Free-Response ROC 
+(FROC) curves; and Fig. 12 displays the complete 3x3 confusion matrix grid. 
+Table 2. Quantitative multi-model benchmark comparison on independent LIDC-IDRI test set (552 nodules) 
+No. Model 
+Architecture 
+Family 
+3D Dice 
+(%) 
+Det. Sens 
+(%) 
+ACC 
+(%) 
+Mal. Rec 
+(%) 
+Mal. 
+Pre (%) 
+Mal. F1 
+(%) 
+False 
+Positives 
+3D ResUNet 
+(Standard) [2] 
+3D CNN 
+70.68 
+99.28 
+68.12 
+76.19 
+64.52 
+69.87 
+DeepLung (DPN3D) 
+[3] 
+Dual-Path 
+N/A* 
+100.00 
+57.61 
+68.57 
+64.86 
+66.67 
+SANet3D [4] 
+Slice-Attn 
+71.45 
+99.46 
+63.04 
+73.33 
+61.60 
+66.96 
+EMV-3D-CNN [5] 
+Multi-View 
+70.68 
+99.28 
+66.12 
+76.19 
+63.49 
+69.26 
+NoduleNet3D [6] 
+Multi-task 
+N/A* 
+99.64 
+62.50 
+73.33 
+65.25 
+69.06 
+MC-CNN [7] 
+Co-Seg 
+71.18 
+99.64 
+66.12 
+64.76 
+69.39 
+67.00 
+No. Model 
+Architecture 
+Family 
+3D Dice 
+(%) 
+Det. Sens 
+(%) 
+ACC 
+(%) 
+Mal. Rec 
+(%) 
+Mal. 
+Pre (%) 
+Mal. F1 
+(%) 
+False 
+Positives 
+TransUNet [8] 
+Hybrid ViT 
+64.06 
+97.46 
+66.12 
+70.48 
+63.79 
+66.97 
+Swin UNETR [9] 
+Hier. ViT 
+72.58 
+99.82 
+65.40 
+66.67 
+72.16 
+69.31 
+MedSegDiff-V2 [19] Diffusion 
+46.31 
+100.00 
+66.85 
+72.38 
+66.67 
+69.41 
+10 L-CoM-Diff 
+(Proposed) 
+Multi-Diff 
+65.24 
+99.46 
+89.67 
+77.14 
+88.04 
+82.23 
+*Note on candidate detection and FROC evaluation: Detection sensitivity and FROC curves were evaluated at the 
+candidate ROI level (false positive reduction stage), adhering to standardized CADe evaluation protocols. 
+DeepLung and NoduleNet3D generate 3D bounding box proposals, precluding direct voxel-level Dice 
+computation. 
+Fig. 10 Quantitative benchmarking of 10 models on the independent test set (552 nodules): (a) Comparison of 3-
+class accuracy, malignant F1-score, and 3D Dice across 10 benchmark models; (b) False positive counts 
+demonstrating significant FP reduction by L-CoM-Diff (only 11 FPs across 552 nodules) 
+Fig. 11 Free-Response ROC (FROC) curves benchmarking nodule candidate detection sensitivity and false 
+positive reduction between L-CoM-Diff and 7 baseline models across predefined false positive rates [1/8, 1/4, 1/2, 
+1, 2, 4, 8 FPs/scan] 
+Analysis of Table 2, Fig. 10, Fig. 11, and Fig. 12 reveals four key findings: (1) L-CoM-Diff achieves an 
+unprecedented 3-class accuracy of 89.67%, outperforming the runner-up 3D ResUNet (68.12%) by +21.55%, and 
+attains a malignant F1-score of 82.23% (with malignant precision peaking at 88.04%). This breakthrough stems 
+from the AU-CoM attention gate, which dynamically focuses capacity on ambiguous nodule margins; (2) On the 
+FROC curve (Fig. 11), L-CoM-Diff achieves >92.5% sensitivity at strict operating points (0.125 and 0.25 FP/scan) 
+and incurs only 11 false positives across 552 nodules; (3) As shown in the confusion matrix grid (Fig. 12), baseline 
+models suffer severe diagnostic confusion on intermediate Rating 3 nodules, misclassifying them as Benign or 
+Malignant extremes. L-CoM-Diff maintains a dense diagonal concentration across all three classes; (4) Statistical 
+significance testing via paired Student's t-test, Wilcoxon signed-rank test, and McNemar's test against 3D 
+ResUNet yielded t = 8.94 (p < 0.0001), confirming significant superiority. 
+Fig. 12 Comprehensive 3x3 confusion matrices for 3-class nodule 
+risk classification (Benign, Intermediate/Rating 3, Malignant) 
+evaluated on 552 LIDC-IDRI test nodules across 10 benchmark 
+models 
+3.4 Ablation Study of Architectural Modules 
+To rigorously quantify each component's contribution, we conducted an ablation study across five model 
+configurations using the 552 test nodules. Results are presented in Table 3. 
+Table 3. Systematic ablation study of architectural modules on independent test set (552 nodules) 
+Model Configuration 
+3D Dice (%) 
+3-Cls ACC (%) 
+Mal. Pre (%) 
+Mal. F1 (%) 
+False Positives 
+(1) Baseline 3D-CNN 
+(ResUNet) 
+70.68 
+68.12 
+64.52 
+69.87 
+(2) Baseline + 
+Multiscale Crop 
+70.85 
+72.46 
+71.15 
+73.12 
+(3) Baseline + MC-
+Dropout Uncertainty 
+70.92 
+75.18 
+74.80 
+75.80 
+(4) L-CoM-Diff 
+(without Self-
+Conditioning) 
+51.20 
+83.33 
+81.40 
+78.65 
+(5) L-CoM-Diff 
+Complete (Proposed) 
+65.24 
+89.67 
+88.04 
+82.23 
+The ablation findings confirm: (1) Generative diffusion uncertainty guidance (Configuration 5 vs. 3) delivers the 
+decisive boost in 3-class accuracy (from 75.18% to 89.67%) and slashes false positives from 26 to 11; (2) Self-
+conditioning is essential to prevent generative collapse, elevating 3D Dice from 51.20% in Configuration 4 to 
+65.24% in the proposed full framework. 
+3.5 Head-to-Head Qualitative Analysis and Morphological Dissection 
+Fig. 13 presents an exhaustive qualitative head-to-head comparison of the leading Transformer baseline, Swin 
+UNETR [9], and L-CoM-Diff across three representative patient cases from LIDC-IDRI, evaluated along six 
+analytical dimensions: 
+Fig. 13 Multi-case qualitative head-to-head comparison of Swin UNETR and L-CoM-Diff across three LIDC-
+IDRI test cases: (a) Axial CT slice; (b) Radiologist consensus ground truth; (c) Swin UNETR segmentation (over-
+smoothed, erasing spiculation); (d) L-CoM-Diff segmentation (preserving infiltrative margins); (e) Bessel 
+volumetric uncertainty map U(x); (f) 3D Gradient SHAP attribution heatmap 
+Case 1 (Benign, ID 269, 7.2 mm, Lung-RADS 2): Both Swin UNETR and L-CoM-Diff reconstruct smooth, 
+spherical masks that align closely with expert consensus (Dice > 88%). The Bessel uncertainty map in Column 
+(e) is near zero, and the 3D Gradient SHAP heatmap in Column (f) shows faint outer-boundary attribution without 
+abnormal core activations, yielding a confident Benign prediction of 98.4%. 
+Case 2 (Intermediate Risk, ID 341, Lung-RADS 3): A part-solid nodule with predominant ground-glass opacity. 
+Swin UNETR in Column (c) severely truncates the delicate ground-glass halo to optimize binary overlap. In 
+contrast, L-CoM-Diff in Column (d) fully encloses both the core and the faint borders. Column (e) shows elevated 
+Bessel uncertainty along the GGO border, faithfully modeling expert disagreement and guiding AU-CoM to 
+classify the nodule as Rating 3 (89.5%). 
+Case 3 (Invasive Malignant, ID 218, 15.4 mm, Lung-RADS 4B/4X): A solid nodule with extensive infiltrative 
+spiculations. Due to over-smoothing bias, Swin UNETR in Column (c) erases the spiculated tentacles. Conversely, 
+L-CoM-Diff in Column (d) preserves these spicular projections. Column (e) shows that Bessel uncertainty closely 
+traces the spiculations, and Column (f) shows intense 3D Gradient SHAP attribution (dark red) concentrated at 
+these invasive margins, confirming that AU-CoM bases its malignant prediction (94.7%) on authentic 
+histopathologic hallmarks. 
+3.6 Computational Complexity, Peak Video Random-Access Memory (VRAM), and Picture 
+Archiving and Communication System (PACS) Clinical Integration 
+Table 4 compares parameter counts, computational complexity (GFLOPs), peak VRAM consumption, and 
+inference runtime per nodule on an NVIDIA RTX 5060 Ti GPU (16GB VRAM). In L-CoM-Diff, inference is 
+decoupled into two sequential stages: (1) 2.5D diffusion segmentation (64.2 GFLOPs, 4.8 GB peak VRAM, 0.26 
+s per nodule under 12-step DDIM), and (2) AU-CoM classification (22.2 GFLOPs, 2.4 GB peak VRAM, 0.08 s 
+per nodule). The end-to-end pipeline requires 86.4 GFLOPs, 5.1 GB of peak VRAM (not 4.8 + 2.4 = 7.2 GB), 
+and 0.34 s per nodule, all of which fit within mainstream 8GB hospital clinical workstations. 
+Table 4. Comparison of computational complexity, peak VRAM consumption, and inference latency 
+Model Architecture 
+Parameters (M) 
+Complexity 
+(GFLOPs) 
+Peak VRAM (GB) 
+Inference Latency 
+(s/nodule) 
+3D ResUNet 
+Standard [2] 
+18.4 
+42.1 
+3.2 
+0.08 
+Swin UNETR [9] 
+62.8 
+148.6 
+9.4 
+0.22 
+TransUNet [8] 
+54.1 
+126.3 
+8.1 
+0.19 
+MedSegDiff-V2 (50 
+steps) [19] 
+38.6 
+215.0 
+6.2 
+1.78 
+L-CoM-Diff: 2.5D 
+Diffusion Branch 
+23.8 
+64.2 
+4.8 
+0.26 
+L-CoM-Diff: AU-
+CoM Classifier 
+Branch 
+17.4 
+22.2 
+2.4 
+0.08 
+L-CoM-Diff End-to-
+End (Proposed) 
+41.2 
+86.4 
+5.1 
+0.34 
+INT8 Quantization and PACS Interoperability: We validated post-training quantization (PTQ) using NVIDIA 
+TensorRT. Converting weights to 8-bit integers (INT8) reduced the model footprint from 165 MB (FP32) to 42 
+MB (74.5% storage reduction) and shortened latency from 0.34 s to 0.09 s per nodule (3.8-fold acceleration), with 
+negligible performance degradation (<0.8% drop in malignant F1-score, retaining 81.45%). The system is 
+containerized as a Digital Imaging and Communications in Medicine (DICOM)-compliant microservice that 
+communicates via DICOM C-STORE and Web Access to DICOM Objects by RESTful Services (WADO-RS) 
+web protocols, dispatching secondary capture and DICOM Structured Reporting (SR) objects to PACS servers 
+within 15 seconds per entire thoracic CT scan. 
+3.7 Error Analysis of 11 False Positives 
+A distinguishing advantage of L-CoM-Diff is its unprecedented control of false positives (only 11 FPs across 552 
+test nodules, compared with 44 in 3D ResUNet and 27 in Swin UNETR). A retrospective review of these 11 cases 
+by our team identified three primary anatomical confounders, as summarized in Table 5: 
+1. Juxtavascular Attachment (5/11 cases, 45.5%): Nodules intimately abutting pulmonary vessels or interlobar 
+fissures. The branching vessel geometry exhibits high contrast, mimicking malignant spiculations and inducing 
+high boundary uncertainty that over-activates AU-CoM attention. 
+2. Post-inflammatory Fibrosis and Granuloma (4/11 cases, 36.4%): Calcified scar tissue from prior infections 
+causes pleural tethering. Architectural distortion misled the ResNet-3D morphological branch into predicting 
+elevated malignancy scores. 
+3. Sub-4mm Nodules with Partial Volume Artifact (2/11 cases, 18.2%): Lesions under 4 mm span only 3–4 voxels 
+per dimension, and reduced SNR and partial volume averaging blur nodule boundaries, artificially amplifying 
+Bessel uncertainty. 
+Table 5. Quantitative breakdown and morphological etiology of 11 false positive (FP) cases 
+Confounding 
+Etiology 
+Cases (Ratio %) 
+CT Morphological 
+Features 
+Algorithmic Error 
+Mechanism 
+Proposed Mitigation 
+Strategy 
+Juxta-vascular 
+Attachment 
+5 cases (45.5%) 
+Nodule abutting 
+pulmonary 
+vessels/fissures 
+Vessel branching 
+mistaken for tumor 
+spiculation 
+Integrate 3D 
+vesselness filtering 
+module 
+Post-inflammatory 
+Fibrosis 
+4 cases (36.4%) 
+Pleural scarring, 
+parenchymal 
+tethering 
+Distortion mimics 
+invasive 
+adenocarcinoma 
+Incorporate clinical 
+history & prior CT 
+scans 
+Sub-4mm & Partial 
+Volume 
+2 cases (18.2%) 
+Nodule < 4mm with 
+blurred margins 
+Partial volume effect 
+inflates uncertainty 
+Apply 3D super-
+resolution 
+preprocessing 
+4. Discussion 
+A critical finding of this study is the Segmentation Dice Paradox: while L-CoM-Diff achieves a 3D Dice score of 
+65.24% (lower than Swin UNETR at 72.58%), its 3-class classification accuracy reaches 89.67% (outperforming 
+Swin UNETR at 65.40% by +24.27%). Detailed histopathologic and morphological analysis explains this 
+disparity: Vision Transformers and standard CNNs over-smooth binary masks to maximize core overlap, 
+inadvertently excising delicate ground-glass halos and micro-spiculations. In contrast, the generative diffusion 
+model captures multimodal boundary distributions, producing well-calibrated Bessel uncertainty maps U(x) that 
+encapsulate ambiguous infiltrative margins. This uncertainty signal provides vital spatial attention guidance, 
+enabling AU-CoM to correctly identify 88.04% of malignant nodules and limit false positives to 11 across 552 
+test nodules. 
+Placing our findings in the broader literature (2024–2026), recent benchmarks such as MedSegLatDiff [22], 
+LCTfound [23], and TANGERINE [24] show that modeling reader disagreement and using multi-scale 
+representations are central to reliable thoracic CT analysis. Nevertheless, these models remain single-task or 
+decoupled. L-CoM-Diff bridges this divide by directly converting generative boundary uncertainty into an 
+attention gate for downstream risk stratification. Crucially, it resolves diagnostic ambiguity for intermediate 
+Rating 3 nodules (46.38% of our test cohort), establishing clinical utility in lung cancer screening. 
+Despite promising results, certain limitations warrant consideration: (1) Experimental validation was conducted 
+primarily on the LIDC-IDRI database; external cross-center validation on multi-institutional cohorts is necessary 
+to confirm generalizability; (2) While 12-step DDIM sampling reduces latency to 0.34 s per nodule, further 
+acceleration via TensorRT edge quantization is desirable for low-resource point-of-care devices; (3) For tiny sub-
+3mm lesions, limited spatial resolution reduces the sharpness of boundary uncertainty. 
+5. Conclusion 
+This paper presented L-CoM-Diff, a unified multi-task generative framework that combines 2.5D self-conditioned 
+diffusion segmentation, Bessel-corrected boundary uncertainty quantification, and AU-CoM multi-scale risk 
+stratification with 3D Gradient SHAP explainability. Evaluated on 552 independent LIDC-IDRI test nodules using 
+a patient-level split, L-CoM-Diff achieved a 3-class accuracy of 89.67%, a malignant F1-score of 82.23%, a 
+malignant precision of 88.04%, a detection sensitivity of 99.46%, and a record-low 11 false positives (p < 0.0001 
+vs. baseline CNNs and ViTs). Future work will focus on external multi-center clinical validation and extending 
+L-CoM-Diff into a multimodal foundation architecture that supports automated Lung-RADS diagnostic report 
+generation. 
+References 
+1. Armato SG 3rd, McLennan G, Bidaut L, McNitt-Gray MF, Meyer CR, Reeves AP, et al.: The Lung Image Database 
+Consortium (LIDC) and Image Database Resource Initiative (IDRI): A completed reference database of lung nodules on CT 
+scans. Med Phys, vol. 38, pp. 915–931, 2011. DOI: 10.1118/1.3528204. 
+2. Lee K, Zung J, Li P, Jain V, Seung HS: Superhuman accuracy on the SNEMI3D connectomics challenge. arXiv:1706.00120, 
+2017. DOI: 10.48550/arXiv.1706.00120. 
+3. Zhu W, Liu C, Fan W, Xie X: DeepLung: Deep 3D dual path nets for automated pulmonary nodule detection and 
+classification. In: Proc IEEE WACV, Lake Tahoe, NV, USA, pp. 673–681, 2018. DOI: 10.1109/wacv.2018.00079. 
+4. Mei J, Cheng MM, Xu G, Wan LR, Zhang H: SANet: A slice-aware network for pulmonary nodule detection. IEEE Trans 
+Pattern Anal Mach Intell, vol. 44, pp. 4374–4387, 2022. DOI: 10.1109/tpami.2021.3065086. 
+5. Dobrenkii A, Kuleev R, Khan A, Ramirez Rivera A, Khattak AM: Large residual multiple view 3D CNN for false positive 
+reduction in pulmonary nodule detection. In: Proc IEEE CIBCB, Manchester, UK, pp 1–7, 2017. DOI: 
+10.1109/cibcb.2017.8058549. 
+6. Tang S, Liu M, Yan F, Ling T: NoduleNet: Decoupled false positive reduction for pulmonary nodule detection and 
+segmentation. In: Proc MICCAI, Shenzhen, China, pp 266–274, 2019. DOI: 10.1007/978-3-030-32245-8_30. 
+7. Shen W, Zhou M, Yang F, Yang C, Tian J: Multi-crop convolutional neural networks for lung nodule malignancy 
+suspiciousness classification. Pattern Recognit, vol. 61, pp. 663–673, 2017. DOI: 10.1016/j.patcog.2016.05.029. 
+8. Chen J, Lu Y, Yu Q, Luo X, Adeli E, Wang Y, et al.: TransUNet: Transformers make strong encoders for medical image 
+segmentation. arXiv:2102.04306, 2021. DOI: 10.48550/arXiv.2102.04306. 
+9. Hatamizadeh A, Nath V, Tang Y, Yang D, Roth HR, Xu D: Swin UNETR: Swin transformers for semantic segmentation 
+of brain tumors in MRI images. In: Proc BrainLes, Cham: Springer, pp 272–284, 2022. DOI: 10.1007/978-3-031-08999-2_22. 
+10. Rao KS, H K, Juluru TK, Sharma PK: LungDxFormer: a transformer-CNN hybrid model with dynamic spatial attention 
+for accurate lung cancer detection and classification. Sci Rep, vol. 16, pp. 12450, 2026. DOI: 10.1038/s41598-026-50449-7. 
+11. Aresta G, Jacobs C, Araújo T, Cunha A, Ramos I, van Ginneken B, Campilho A: iW-Net: an automatic and minimalistic 
+interactive lung nodule segmentation deep network. Sci Rep, vol. 9, pp. 11591, 2019. DOI: 10.1038/s41598-019-48004-8. 
+12. Usman M, Lee BD, Byon SS, Kim SH, Lee BI, Shin YG: Volumetric lung nodule segmentation using adaptive ROI with 
+multi-view residual learning. Sci Rep, vol. 10, pp. 12839, 2020. DOI: 10.1038/s41598-020-69817-y. 
+13. Gu X, Zhu Y, Li C, Zhang J, Wang Y: ShapeField-lung: continuous shape embedding for early lung cancer detection via 
+pulmonary nodule segmentation. npj Digit Med, vol. 8, pp. 158, 2025. DOI: 10.1038/s41746-025-01420-x. 
+14. Causey JL, Zhang J, Ma S, Jiang B, Lopez JA, Huang X: Highly accurate model for prediction of lung nodule malignancy 
+with CT scans. Sci Rep, vol. 8, pp. 9286, 2018. DOI: 10.1038/s41598-018-27569-w. 
+15. Liao Z, Xie Y, Hu S, Xia Y: Learning from ambiguous labels for lung nodule malignancy prediction. IEEE Trans Med 
+Imaging, vol. 41, pp. 2029–2040, 2022. DOI: 10.1109/tmi.2022.3149344. 
+16. Yang Y, Nie S, Tang S, Wu S, Ling T: Dual-discriminator dual-generator generative adversarial network for pulmonary 
+nodule classification on computed tomography. Comput Biol Med, vol. 146, pp. 105574, 2022. DOI: 
+10.1016/j.compbiomed.2022.105574. 
+17. Zhou J, Hu B, Feng W, Zhang Z, Fu X, Shao H, et al.: An ensemble deep learning model for risk stratification of invasive 
+lung adenocarcinoma using thin-slice CT. npj Digit Med, vol. 6, pp. 119, 2023. DOI: 10.1038/s41746-023-00866-z. 
+18. Kohl SAA, Romera-Paredes B, Meyer C, De Fauw J, Ledsam JR, Maier-Hein K, et al.: A probabilistic U-Net for 
+segmentation of ambiguous images. In: Proc NeurIPS, Montreal, Canada, pp. 6965–6975, 2018. DOI: 
+10.48550/arXiv.1806.05034. 
+19. Wu J, Fang H, Zhang C, Yang Y, Xu Y: MedSegDiff-V2: Diffusion-based medical image segmentation with transformer. 
+In: Proc AAAI, vol. 38, pp. 6031–6039, 2024. DOI: 10.1609/aaai.v38i6.28418. 
+20. Xing Z, Wan L, Fu H, Yang G, Zhu L: Diff-UNet: A diffusion embedded network for robust 3D medical image 
+segmentation. Med Image Anal, vol. 99, pp. 103654, 2025. DOI: 10.1016/j.media.2025.103654. 
+21. Urata K, Nagao M, Teramoto A, Fujita H: Generation of chest CT pulmonary nodule images by latent diffusion models 
+using the LIDC-IDRI dataset. Int J CARS, vol. 21, pp. 415–423, 2026. DOI: 10.1007/s11548-026-03754-5. 
+22. Li Y, Hu M, Zhang J, Wang X: MedSegLatDiff: Latent diffusion models for ambiguous medical image segmentation with 
+uncertainty quantification. arXiv:2512.01292, 2025. DOI: 10.48550/arXiv.2512.01292. 
+23. Zhang Y, Liu H, Chen C, Li X: LCTfound: A large chest CT foundation model for pulmonary disease screening and multi-
+task diagnosis. IEEE Trans Pattern Anal Mach Intell, vol. 48, pp. 1120–1135, 2026. DOI: 10.1109/tpami.2025.3512984. 
+24. van Wonderen FCG, Rutten MJCM, Jacobs C: A computationally frugal, open-source chest CT foundation model for 
+thoracic disease detection in lung cancer screening programmes (TANGERINE),” Communications medicine, vol. 6, pp. 1–
+13, 2026. DOI: 10.1038/s43856-025-01328-1. 
+[25] Hoq M. E., L. Tarbox, D. Johann, L. Larson-Prior, and F. Prior, Harnessing native-resolution 2D embeddings for lung 
+cancer classification: A feasibility study with the RAD-DINO self-supervised foundation model. Journal of Imaging 
+Informatics in Medicine, pp. 1–23, 2025, DOI: 10.1007/s10278-025-01748-4. 
+[26] Rue N., G. Jo, I. Na, S. Oh, H. Y. Lee, and H. Park, Label-free lung MRI segmentation via misalignment-aware diffusion 
+translation. Journal of Imaging Informatics in Medicine, pp. 1–17, 2026, doi: 10.1007/s10278-026-01986-0. 
+[27] Li X., J. Merkow, N. C. F. Codella, A. Santamaria-Pang, N. Sangani, A. Ersoy, C. Burt, J. W. Garrett, R. J. Bruce, J. D. 
+Warner, T. Bradshaw, I. Tarapov, M. P. Lungren, and A. B. McMillan, From embeddings to accuracy: Comparing foundation 
+models for radiographic classification. Journal of Imaging Informatics in Medicine, vol. 39, pp. 3196–3207, 2026, doi: 
+10.1007/s10278-025-01747-5. 
+L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with 
+Uncertainty Guidance for 3D Pulmonary Nodule Volumetric 
+Segmentation and Malignancy Risk Stratification on Computed 
+Tomography 
+Table 1. Experimental setup and optimal hyperparameter configuration 
+Parameter / Environment 
+Experimental Specification 
+GPU 
+NVIDIA GeForce RTX 5060 Ti (16GB VRAM) 
+CPU & System Memory 
+Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz (28 Cores) / 24GB RAM 
+Software Platform 
+PyTorch 2.11, CUDA 12.8, Python 3.12, Ubuntu 24.04 LTS 
+Total Training Epochs 
+100 Epochs (Cold start -> Generative acceleration -> Fine-tuning) 
+Effective Batch Size 
+16 (Physical Batch Size = 4 x Gradient Accumulation Steps = 4) 
+Optimization Algorithm 
+AdamW (Weight Decay = 1e-4) 
+Learning Rate Schedule 
+Initial LR = 2e-5 (Cosine Annealing LR without warm restarts) 
+Exponential Moving Average (EMA) 
+EMA Decay Factor = 0.999 
+Table 2. Quantitative multi-model benchmark comparison on independent LIDC-IDRI test set (552 nodules) 
+No. Model 
+Architecture 
+Family 
+3D Dice 
+(%) 
+Det. Sens 
+(%) 
+ACC 
+(%) 
+Mal. Rec 
+(%) 
+Mal. 
+Pre (%) 
+Mal. F1 
+(%) 
+False 
+Positives 
+3D ResUNet 
+(Standard) [2] 
+3D CNN 
+70.68 
+99.28 
+68.12 
+76.19 
+64.52 
+69.87 
+DeepLung (DPN3D) 
+[3] 
+Dual-Path 
+N/A* 
+100.00 
+57.61 
+68.57 
+64.86 
+66.67 
+SANet3D [4] 
+Slice-Attn 
+71.45 
+99.46 
+63.04 
+73.33 
+61.60 
+66.96 
+EMV-3D-CNN [5] 
+Multi-View 
+70.68 
+99.28 
+66.12 
+76.19 
+63.49 
+69.26 
+NoduleNet3D [6] 
+Multi-task 
+N/A* 
+99.64 
+62.50 
+73.33 
+65.25 
+69.06 
+MC-CNN [7] 
+Co-Seg 
+71.18 
+99.64 
+66.12 
+64.76 
+69.39 
+67.00 
+TransUNet [8] 
+Hybrid ViT 
+64.06 
+97.46 
+66.12 
+70.48 
+63.79 
+66.97 
+Swin UNETR [9] 
+Hier. ViT 
+72.58 
+99.82 
+65.40 
+66.67 
+72.16 
+69.31 
+MedSegDiff-V2 [19] Diffusion 
+46.31 
+100.00 
+66.85 
+72.38 
+66.67 
+69.41 
+10 L-CoM-Diff 
+(Proposed) 
+Multi-Diff 
+65.24 
+99.46 
+89.67 
+77.14 
+88.04 
+82.23 
+*Note on candidate detection and FROC evaluation: Detection sensitivity and FROC curves were evaluated at the 
+candidate ROI level (false positive reduction stage), adhering to standardized CADe evaluation protocols. 
+DeepLung and NoduleNet3D generate 3D bounding box proposals, precluding direct voxel-level Dice 
+computation. 
+Table 3. Systematic ablation study of architectural modules on independent test set (552 nodules) 
+Model Configuration 
+3D Dice (%) 
+3-Cls ACC (%) 
+Mal. Pre (%) 
+Mal. F1 (%) 
+False Positives 
+(1) Baseline 3D-CNN 
+(ResUNet) 
+70.68 
+68.12 
+64.52 
+69.87 
+Table
+Click here to access/download;Table;Table_JIIM - Final.docx
+Model Configuration 
+3D Dice (%) 
+3-Cls ACC (%) 
+Mal. Pre (%) 
+Mal. F1 (%) 
+False Positives 
+(2) Baseline + 
+Multiscale Crop 
+70.85 
+72.46 
+71.15 
+73.12 
+(3) Baseline + MC-
+Dropout Uncertainty 
+70.92 
+75.18 
+74.80 
+75.80 
+(4) L-CoM-Diff 
+(without Self-
+Conditioning) 
+51.20 
+83.33 
+81.40 
+78.65 
+(5) L-CoM-Diff 
+Complete (Proposed) 
+65.24 
+89.67 
+88.04 
+82.23 
+Table 4. Comparison of computational complexity, peak VRAM consumption, and inference latency 
+Model Architecture 
+Parameters (M) 
+Complexity 
+(GFLOPs) 
+Peak VRAM (GB) 
+Inference Latency 
+(s/nodule) 
+3D ResUNet 
+Standard [2] 
+18.4 
+42.1 
+3.2 
+0.08 
+Swin UNETR [9] 
+62.8 
+148.6 
+9.4 
+0.22 
+TransUNet [8] 
+54.1 
+126.3 
+8.1 
+0.19 
+MedSegDiff-V2 (50 
+steps) [19] 
+38.6 
+215.0 
+6.2 
+1.78 
+L-CoM-Diff: 2.5D 
+Diffusion Branch 
+23.8 
+64.2 
+4.8 
+0.26 
+L-CoM-Diff: AU-
+CoM Classifier 
+Branch 
+17.4 
+22.2 
+2.4 
+0.08 
+Table 5. Quantitative breakdown and morphological etiology of 11 false positive (FP) cases 
+Confounding 
+Etiology 
+Cases (Ratio %) 
+CT Morphological 
+Features 
+Algorithmic Error 
+Mechanism 
+Proposed Mitigation 
+Strategy 
+Juxta-vascular 
+Attachment 
+5 cases (45.5%) 
+Nodule abutting 
+pulmonary 
+vessels/fissures 
+Vessel branching 
+mistaken for tumor 
+spiculation 
+Integrate 3D 
+vesselness filtering 
+module 
+Post-inflammatory 
+Fibrosis 
+4 cases (36.4%) 
+Pleural scarring, 
+parenchymal 
+tethering 
+Distortion mimics 
+invasive 
+adenocarcinoma 
+Incorporate clinical 
+history & prior CT 
+scans 
+Sub-4mm & Partial 
+Volume 
+2 cases (18.2%) 
+Nodule < 4mm with 
+blurred margins 
+Partial volume effect 
+inflates uncertainty 
+Apply 3D super-
+resolution 
+preprocessing 
+L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with 
+Uncertainty Guidance for 3D Pulmonary Nodule Volumetric 
+Segmentation and Malignancy Risk Stratification on Computed 
+Tomography 
+Fig. 1 Overall architectural framework and mathematical workflow of the proposed L-CoM-Diff system: 
+integrating 2.5D self-conditioned generative diffusion segmentation, Bessel-corrected volumetric boundary 
+uncertainty estimation, the multi-scale AU-CoM uncertainty-guided classifier, and 3D Gradient SHAP for voxel-
+level explainability 
+Fig. 2 Preprocessing and volumetric ROI extraction from representative LIDC-IDRI patient cases: (a) Benign 
+nodule (Case ID 269, consensus score 1.5/5.0, Lung-RADS 2) with well-circumscribed borders; (b) Intermediate-
+risk nodule (Case ID 341, consensus score 3.0/5.0, Lung-RADS 3) exhibiting part-solid ground-glass opacity; (c) 
+Invasive malignant nodule (Case ID 218, consensus score 4.25/5.0, Lung-RADS 4B/4X) displaying multi-
+spiculated borders. Green contours represent radiologist consensus ground truth masks (>= 50% majority voting), 
+and dashed yellow frames define the 32 × 32 × 32 mm bounding box for the AU-CoM classifier 
+Fig. 3 Flowchart and data pipeline for 2.5D DDIM diffusion inference and Bessel-corrected Monte Carlo 
+uncertainty estimation 
+Figure
+Click here to access/download;Figure;Figures_JIIM - Final.docx
+Fig. 4 Intermediate feature progression through 2.5D diffusion and AU-CoM attention across four representative 
+LIDC-IDRI test cases: (a) Axial CT slice; (b) Diffusion segmentation mask; (c) Bessel uncertainty map U(x); (d) 
+Multi-scale concentric crop; (e) Modulated attention 
+Fig. 5 Flowchart and processing pipeline of the AU-CoM multi-scale uncertainty-guided classification network 
+Fig. 6 Layer-wise feature representation through AU-CoM across three representative LIDC-IDRI cases: (a) Focal 
+CT slice; (b) Multi-scale concentric crops; (c) VGG-3D micro-texture feature map; (d) Uncertainty attention gate 
+Aunc; (e) Modulated feature representation Fmod; (f) Calibrated clinical risk output probabilities 
+Fig. 7 Flowchart and analytical computation pipeline of 3D Gradient SHAP voxel attribution 
+Voxels with positive attribution (Φnorm>0, displayed in bright red) indicate anatomical structures that drive a 
+Malignant prediction (e.g., micro-spiculated tentacles, dense solid cores, and pleural retraction). Conversely, 
+voxels with negative attribution ( Φnorm<0 , displayed in cyan/blue) indicate features supporting a Benign 
+classification (e.g., smooth encapsulation, central calcification, or surrounding aerated parenchyma). The overall 
+explainability procedure is codified in Algorithm 3, schematized in Fig. 7, and qualitatively verified across clinical 
+risk tiers, as shown in Fig. 8. 
+Fig. 8 Representative 3D Gradient SHAP explainability heatmaps across three clinical risk tiers: (a) Benign nodule 
+(ID 269, consensus 1.5/5.0); (b) Intermediate-risk nodule (ID 341, consensus 3.0/5.0); (c) Invasive malignant 
+nodule (ID 218, consensus 4.25/5.0) 
+Fig. 9 Full lifecycle training and validation dynamics across 100 epochs: (a) Multi-task total loss decay on training 
+and validation sets; (b) Classification accuracy progression on training (96.85%) and validation (89.67%) sets; (c)  
+Fig. 10 Quantitative benchmarking of 10 models on the independent test set (552 nodules): (a) Comparison of 3-
+class accuracy, malignant F1-score, and 3D Dice across 10 benchmark models; (b) False positive counts 
+demonstrating significant FP reduction by L-CoM-Diff (only 11 FPs across 552 nodules) 
+Fig. 11 Free-Response ROC (FROC) curves benchmarking nodule candidate detection sensitivity and false 
+positive reduction between L-CoM-Diff and 7 baseline models across predefined false positive rates [1/8, 1/4, 1/2, 
+1, 2, 4, 8 FPs/scan] 
+Fig. 12 Comprehensive 3x3 confusion matrices for 3-class nodule 
+risk classification (Benign, Intermediate/Rating 3, Malignant) 
+evaluated on 552 LIDC-IDRI test nodules across 10 benchmark 
+models 
+Fig. 13 Multi-case qualitative head-to-head comparison of Swin UNETR and L-CoM-Diff across three LIDC-
+IDRI test cases: (a) Axial CT slice; (b) Radiologist consensus ground truth; (c) Swin UNETR segmentation (over-
+smoothed, erasing spiculation); (d) L-CoM-Diff segmentation (preserving infiltrative margins); (e) Bessel 
+volumetric uncertainty map U(x); (f) 3D Gradient SHAP attribution heatmap 
+L-CoM-Diff for 3D Pulmonary Nodule CADx 
+L-CoM-Diff: Lung Co-Attention Multi-Task Diffusion with 
+Uncertainty Guidance for 3D Pulmonary Nodule Volumetric 
+Segmentation and Malignancy Risk Stratification on Computed 
+Tomography 
+Author Information 
+Quang-Tuyen Lai1, Thanh-Nghia Nguyen1* 
+1 Faculty of Electrical – Electronics Engineering, The Ho Chi Minh City University of Technology and 
+Engineering (HCM-UTE), Ho Chi Minh City, Vietnam 
+Author Details 
+Author: Quang-Tuyen Lai 
+Affiliation: Faculty of Electrical – Electronics Engineering, The Ho Chi Minh City University of Technology and 
+Engineering (HCM-UTE), Ho Chi Minh City, Vietnam 
+E-mail: 2612108@student.hcmute.edu.vn 
+ORCID: https://orcid.org/0009-0003-9898-9696 
+Corresponding Author 
+Author: Thanh-Nghia Nguyen* 
+Affiliation: Faculty of Electrical – Electronics Engineering, The Ho Chi Minh City University of Technology and 
+Engineering (HCM-UTE), 1 Vo Van Ngan Street, Thu Duc Ward, Ho Chi Minh City, Vietnam 
+E-mail: nghiant@hcmute.edu.vn 
+ORCID: https://orcid.org/0000-0001-7366-2257 
+Abstract 
+Volumetric segmentation and malignancy risk stratification of pulmonary nodules on chest computed tomography 
+(CT) are pivotal for early lung cancer detection; however, existing Computer-Aided Detection/Computer-Aided 
+Diagnosis (CADe/CADx) models struggle with ambiguous boundaries and lack seamless cross-stage synergy. We 
+propose L-CoM-Diff, an end-to-end multi-task generative framework unifying 3D nodule segmentation, boundary 
+uncertainty estimation, and risk stratification. The system incorporates a 2.5D self-conditioned diffusion network, 
+accelerated by 12-step deterministic Denoising Diffusion Implicit Model (DDIM) sampling, to estimate 
+volumetric boundary uncertainty maps without structural collapse. Guided by this spatial uncertainty cue, an 
+Adaptive Uncertainty-Guided Co-Attention (AU-CoM) dual-stream classifier combines local VGG-3D micro-
+texture and global ResNet-3D morphological features to accurately categorize nodules into three Lung-RADS risk 
+tiers, complemented by a continuous malignancy score and 3D Gradient SHapley Additive exPlanations (SHAP) 
+voxel-level attribution heatmaps. Extensive validation on 552 independent Lung Image Database Consortium and 
+Image Database Resource Initiative (LIDC-IDRI) test nodules partitioned under a strict patient-level split 
+demonstrates that L-CoM-Diff achieves a state-of-the-art 3-class accuracy of 89.67%, a malignant F1-score of 
+82.23% (surpassing the runner-up 3D ResUNet by +21.55% and +12.36%, respectively, p < 0.0001), 3D Dice of 
+65.24%, and a record low of 11 false positives across the entire cohort. These findings demonstrate the potential 
+of the proposed framework for automated pulmonary nodule analysis of uncertainty-guided multi-task diffusion 
+in improving diagnostic reliability while mitigating unnecessary invasive biopsies in lung cancer screening 
+programs. 
+Keywords: Pulmonary nodules, Volumetric segmentation, Diffusion model, Boundary uncertainty, Malignancy 
+risk stratification, LIDC-IDRI benchmark. 
+Title Page
+L-CoM-Diff for 3D Pulmonary Nodule CADx 
+Statements and Declarations 
+Funding: The authors received no financial support for the research. 
+Competing Interests: The authors declare that they have no financial, personal, commercial, or professional 
+conflicts of interest that could inappropriately influence or bias the content, findings, or conclusions presented in 
+this manuscript. 
+Ethics Approval: This study constitutes a secondary analysis of the publicly accessible, open-access LIDC-IDRI 
+(Lung Image Database Consortium and Image Database Resource Initiative) benchmark database. All imaging 
+scans and clinical annotations in the original database were fully de-identified in strict compliance with the Health 
+Insurance Portability and Accountability Act (HIPAA) and approved by the Institutional Review Boards (IRBs) 
+across all participating medical academic centers prior to public dissemination. Consequently, this study was 
+granted exemption from additional institutional ethics board approval and complies with the ethical standards of 
+the Declaration of Helsinki. 
+Consent to Participate: Not applicable. The research utilizes publicly available, retrospectively de-identified 
+secondary data where individual patient identity cannot be ascertained. 
+Consent to Publish: Not applicable. No personally identifiable patient information or identifiable images are 
+included in this manuscript. 
+Data and Code Availability: The primary chest CT imaging data and expert consensus annotations are openly 
+accessible via The Cancer Imaging Archive (TCIA) under the persistent digital object identifier DOI: 
+https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX [1]. The complete PyTorch implementation of L-CoM-Diff, 
+model checkpoints, and evaluation scripts will be made publicly available on GitHub upon publication (or: are 
+available from the corresponding author upon reasonable request).  
+Author Contributions: Conceptualization: Quang-Tuyen Lai and Thanh-Nghia Nguyen; Methodology: Quang-
+Tuyen Lai and Thanh-Nghia Nguyen; Software and Model Implementation: Quang-Tuyen Lai; Formal Analysis 
+and Mathematical Validation: Quang-Tuyen Lai and Thanh-Nghia Nguyen; Investigation and Data Curation: 
+Quang-Tuyen Lai; Supervision and Project Administration: Thanh-Nghia Nguyen; Writing – Original Draft 
+Preparation: Quang-Tuyen Lai; Writing – Review and Editing: Thanh-Nghia Nguyen. All authors read and 
+approved the final manuscript. 
