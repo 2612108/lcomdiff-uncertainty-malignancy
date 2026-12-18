@@ -4,7 +4,7 @@
 
 **Tác giả:** Quang-Tuyen Lai (tác giả 1), Thanh-Nghia Nguyen (tác giả liên hệ, nghiant@hcmute.edu.vn).
 
-**Tình trạng (cập nhật 11/12/2026):** bản cũ chuyển từ SIVP sang MVA (Submission ID a96fbd3a-bea3-4186-8723-80973016c083) đã bị MVA từ chối ngày 11/12/2026. Bản mới (v2, viết lại toàn bộ) được nộp như **bài mới (New submission)**. Cover letter đã khai báo trung thực lần từ chối này và nêu rõ bản mới khác thế nào.
+**Tình trạng (cập nhật 11/12/2026):** bản cũ chuyển từ SIVP sang MVA (Submission ID a96fbd3a-bea3-4186-8723-80973016c083) đã bị MVA từ chối ngày 11/12/2026. Bản mới (v2, viết lại toàn bộ) được nộp như **bài mới (New submission)**. Cover letter đã khai báo trung thực lần từ chối này và nêu rõ bản mới khác thế nào. **18/12/2026: theo ý thầy, thư gửi tạp chí viết như bài mới hoàn toàn, không nhắc các phiên bản cũ.**
 
 **Hình thức xuất bản:** Subscription (không mất phí). **Không** chọn Open Choice.
 
