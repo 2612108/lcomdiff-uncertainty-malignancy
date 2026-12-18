@@ -120,7 +120,7 @@ def SEP(ti): return "" if ti.endswith("?") else "."
 
 def fmt_ref(r):
     a = r["authors"].replace("et al.", "et al").rstrip("."); y = r["year"]; ti = r["title"].rstrip("."); ti = ti if ti.endswith("?") else ti; ven = r["venue"]; vol = r.get("volume", ""); pg = r.get("pages", "").replace("-", "–")
-    doi = f"https://doi.org/{r['doi']}"
+    doi = r.get("url") or (f"https://doi.org/{r['doi']}" if r.get("doi") else "")
     if "arXiv preprint" in ven: return f"{a} ({y}) {ti}{SEP(ti)} {ven.replace('arXiv preprint ', '')}. {doi}"
     if any(w in ven for w in ("Conference", "Proc ", "Proceedings", "MICCAI", "Brainlesion", "International Conference", "Workshop", "Symposium")) and not ven.startswith("Proc AAAI") and not ven.startswith("Proc Mach"):
         return f"{a} ({y}) {ti}{SEP(ti)} In: {ven}{', pp ' + pg if pg else ''}. {doi}"
@@ -294,7 +294,7 @@ if __name__ == "__main__":
     para(d, f"**{blocks['TITLE'][0]}**", size=14, align=WD_ALIGN_PARAGRAPH.CENTER)
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.add_run("Quang-Tuyen Lai"); r = p.add_run("1"); r.font.superscript = True; p.add_run(" · Thanh-Nghia Nguyen"); r = p.add_run("1*"); r.font.superscript = True
-    para(d, "^{1} Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam", size=10, single=True)
+    para(d, "^{1} Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCM-UTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam", size=10, single=True)
     para(d, "^{*} Corresponding author: Thanh-Nghia Nguyen, nghiant@hcmute.edu.vn, ORCID 0000-0001-7366-2257", size=10, single=True)
     para(d, "Quang-Tuyen Lai: 2612108@student.hcmute.edu.vn, ORCID 0009-0003-9898-9696", size=10, single=True)
     heading(d, "Abstract", 1); abs_text = " ".join(l for l in blocks["ABSTRACT"] if l.strip()); para(d, abs_text)
@@ -315,7 +315,7 @@ if __name__ == "__main__":
             if l.startswith("where "): q.paragraph_format.first_line_indent = Cm(0)
     # ---------------- declarations ----------------
     heading(d, "Acknowledgements", 1)
-    para(d, "The authors thank the National Cancer Institute and the Foundation for the National Institutes of Health for the LIDC-IDRI and NLST data, and the teams who created the NLST-Sybil, NLSTSeg, and LIDC-annot-NLST501 annotations and the Imaging Data Commons.")
+    para(d, "We would like to thank the Ho Chi Minh City University of Technology and Engineering (HCM-UTE), Vietnam. The authors also thank the National Cancer Institute and the Foundation for the National Institutes of Health for the LIDC-IDRI and NLST data, and the teams who created the NLST-Sybil, NLSTSeg, and LIDC-annot-NLST501 annotations and the Imaging Data Commons.")
     heading(d, "Statements and Declarations", 1)
     for k, t_ in [("Funding", "The authors did not receive support from any organization for the submitted work."),
                   ("Competing interests", "The authors have no relevant financial or non-financial interests to disclose."),

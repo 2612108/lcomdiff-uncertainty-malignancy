@@ -31,7 +31,7 @@ Hướng dẫn tác giả của MVA khuyến khích LaTeX nhưng **chấp nhận
    - Data availability: dán đúng câu trong bài (LIDC-IDRI DOI 10.7937/K9/TCIA.2015.LO9QL9SX; NLST qua TCIA/IDC).
    - Code availability: "available from the corresponding author on reasonable request".
 7. Sử dụng AI: nếu hệ thống hỏi, trả lời "Yes"; nội dung khai báo đã nằm trong phần Methods của bài (MVA yêu cầu khai trong Methods).
-8. Nếu hệ thống hỏi bài đã từng nộp tạp chí này chưa: chọn **Có** và ghi mã a96fbd3a-bea3-4186-8723-80973016c083 (bản cũ, bị từ chối 11/12/2026); giải thích ngắn: bản mới là nghiên cứu làm lại (sửa lỗi khối phân loại, thêm kiểm định ngoài NLST, ablation 3 seed), như trong cover letter.
+8. Nếu hệ thống hỏi bài đã từng nộp tạp chí này chưa: chọn **Có** và ghi mã a96fbd3a-bea3-4186-8723-80973016c083 (bản cũ, bị từ chối 11/12/2026); giải thích ngắn: bản mới là nghiên cứu làm lại (sửa lỗi khối phân loại, thêm kiểm định ngoài NLST, ablation 3 seed). (Cover letter không nhắc chuyện này theo ý thầy; chỉ trả lời đúng nếu hệ thống hỏi.)
 9. Suggested reviewers (nếu bắt buộc): báo em, em đề xuất tên kèm email cơ quan đã kiểm chứng.
 10. Xem bản PDF hệ thống tạo ra: kiểm tra đủ 5 hình, các bảng, phương trình; rồi bấm Approve / Submit.
 

@@ -415,9 +415,10 @@
   "year": "2020",
   "volume": "33",
   "pages": "6840-6851",
-  "doi": "10.48550/arXiv.2006.11239",
-  "verified_via": "arxiv",
-  "use": "DDPM: forward/reverse diffusion used by the segmenter"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "DDPM: forward/reverse diffusion used by the segmenter",
+  "url": "https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html"
  },
  {
   "key": "song2021ddim",
@@ -427,8 +428,8 @@
   "year": "2021",
   "volume": "",
   "pages": "",
-  "doi": "10.48550/arXiv.2010.02502",
-  "verified_via": "arxiv",
+  "doi": "",
+  "verified_via": "ICLR proceedings (OpenReview), no DOI; arXiv link removed 11/12/2026",
   "use": "DDIM: accelerated deterministic sampling used at inference"
  },
  {
@@ -439,21 +440,9 @@
   "year": "2023",
   "volume": "",
   "pages": "",
-  "doi": "10.48550/arXiv.2208.04202",
-  "verified_via": "arxiv",
+  "doi": "",
+  "verified_via": "ICLR proceedings (OpenReview), no DOI; arXiv link removed 11/12/2026",
   "use": "Self-conditioning in diffusion models (Analog Bits)"
- },
- {
-  "key": "amit2021segdiff",
-  "authors": "Amit T, Shaharbany T, Nachmani E, Wolf L",
-  "title": "SegDiff: Image Segmentation with Diffusion Probabilistic Models",
-  "venue": "arXiv preprint arXiv:2112.00390",
-  "year": "2021",
-  "volume": "",
-  "pages": "",
-  "doi": "10.48550/arXiv.2112.00390",
-  "verified_via": "arxiv",
-  "use": "SegDiff: early diffusion-based image segmentation"
  },
  {
   "key": "wolleb2022",
@@ -463,9 +452,10 @@
   "year": "2022",
   "volume": "172",
   "pages": "1336-1348",
-  "doi": "10.48550/arXiv.2112.03145",
-  "verified_via": "arxiv",
-  "use": "Diffusion segmentation ensembles give implicit pixel-wise uncertainty maps"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "Diffusion segmentation ensembles give implicit pixel-wise uncertainty maps",
+  "url": "https://proceedings.mlr.press/v172/wolleb22a.html"
  },
  {
   "key": "wu2024medsegdiff",
@@ -475,9 +465,10 @@
   "year": "2024",
   "volume": "227",
   "pages": "1623-1639",
-  "doi": "10.48550/arXiv.2211.00611",
-  "verified_via": "arxiv",
-  "use": "MedSegDiff baseline (diffusion medical segmentation)"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "MedSegDiff baseline (diffusion medical segmentation)",
+  "url": "https://proceedings.mlr.press/v227/wu24a.html"
  },
  {
   "key": "kohl2018probunet",
@@ -487,9 +478,10 @@
   "year": "2018",
   "volume": "31",
   "pages": "",
-  "doi": "10.48550/arXiv.1806.05034",
-  "verified_via": "arxiv",
-  "use": "Probabilistic U-Net: segmentation uncertainty on LIDC ambiguous masks"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "Probabilistic U-Net: segmentation uncertainty on LIDC ambiguous masks",
+  "url": "https://proceedings.neurips.cc/paper/2018/hash/473447ac58e1cd7e96172575f48dca3b-Abstract.html"
  },
  {
   "key": "lakshminarayanan2017",
@@ -499,9 +491,10 @@
   "year": "2017",
   "volume": "30",
   "pages": "",
-  "doi": "10.48550/arXiv.1612.01474",
-  "verified_via": "arxiv",
-  "use": "Deep ensembles for predictive uncertainty"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "Deep ensembles for predictive uncertainty",
+  "url": "https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html"
  },
  {
   "key": "kendall2017",
@@ -511,9 +504,10 @@
   "year": "2017",
   "volume": "30",
   "pages": "",
-  "doi": "10.48550/arXiv.1703.04977",
-  "verified_via": "arxiv",
-  "use": "Aleatoric vs epistemic uncertainty in deep vision models"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "Aleatoric vs epistemic uncertainty in deep vision models",
+  "url": "https://proceedings.neurips.cc/paper/2017/hash/2650d6089a6d640c5e85b2b88265dc2b-Abstract.html"
  },
  {
   "key": "gal2016",
@@ -523,9 +517,10 @@
   "year": "2016",
   "volume": "48",
   "pages": "1050-1059",
-  "doi": "10.48550/arXiv.1506.02142",
-  "verified_via": "arxiv",
-  "use": "MC dropout uncertainty (comparison/alternative to diffusion-sample uncertainty)"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "MC dropout uncertainty (comparison/alternative to diffusion-sample uncertainty)",
+  "url": "https://proceedings.mlr.press/v48/gal16.html"
  },
  {
   "key": "lundberg2017shap",
@@ -535,8 +530,9 @@
   "year": "2017",
   "volume": "30",
   "pages": "",
-  "doi": "10.48550/arXiv.1705.07874",
-  "verified_via": "arxiv",
-  "use": "SHAP framework; basis of GradientSHAP attributions"
+  "doi": "",
+  "verified_via": "official proceedings page (11/12/2026)",
+  "use": "SHAP framework; basis of GradientSHAP attributions",
+  "url": "https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
  }
 ]
